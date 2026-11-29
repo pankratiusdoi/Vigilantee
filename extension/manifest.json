@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Vigilantee",
+  "version": "1.0.0",
+  "description": "Añade productos de Coolmod, PcComponentes y PCBox a tu seguimiento semanal de precios (Vigilantee).",
+  "permissions": ["activeTab"],
+  "host_permissions": ["http://localhost:8788/*"],
+  "action": {
+    "default_title": "Vigilantee",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "vigilantee@localhost",
+      "strict_min_version": "115.0"
+    }
+  }
+}
