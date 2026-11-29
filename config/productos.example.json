@@ -1,15 +1,23 @@
 {
   "productos": [
     {
-      "tienda": "pccomponentes",
-      "url": "https://www.pccomponentes.com/placa-base-asus-tuf-gaming-b650-plus-wifi"
+      "tienda": "PcComponentes",
+      #GPU
+      "url": "https://www.pccomponentes.com/tarjeta-grafica-sapphire-pulse-amd-radeon-rx-9070-xt-16gb-gddr6-fsr-4"
+      "url": "https://www.pccomponentes.com/tarjeta-grafica-msi-geforce-rtx-5080-gaming-trio-oc-16gb-gddr7-reflex-2-rtx-ai-dlss4"
+      "url": "https://www.pccomponentes.com/tarjeta-grafica-zotac-gaming-geforce-rtx-5080-amp-extreme-infinity-16gb-gddr7-reflex-2-rtx-ai-dlss4"
+      "url": "https://www.pccomponentes.com/tarjeta-grafica-sapphire-pure-amd-radeon-rx-9070-xt-16gb-gddr6-fsr-4"
+      "url": "https://www.pccomponentes.com/tarjeta-grafica-gigabyte-geforce-rtx-5070-ti-gaming-oc-16gb-gddr7-reflex-2-rtx-ai-dlss4"
+      #CPU
+      #Ram
+      #SSD
     },
     {
-      "tienda": "coolmod",
+      "tienda": "CoolMod",
       "url": "https://www.coolmod.com/asus-tuf-gaming-b650-plus-wifi-am5-atx/precio/"
     },
     {
-      "tienda": "pcbox",
+      "tienda": "PCBox",
       "url": "https://www.pcbox.com/asus-tuf-gaming-b650-plus-wifi-placa-base-am5-atx"
     }
   ]
