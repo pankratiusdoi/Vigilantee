@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigilantee — Panel de precios</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 2rem auto; max-width: 1100px; padding: 0 1rem; }
+    h1 { font-size: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { padding: .55rem .75rem; border-bottom: 1px solid rgba(128,128,128,.3); text-align: left; font-size: .95rem; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    .baja { color: #1a7f37; font-weight: 600; }
+    .sube { color: #c62828; font-weight: 600; }
+    .sin-dato { color: gray; }
+    details { margin: .75rem 0 1.5rem; }
+    canvas { max-width: 640px; }
+    a { color: #4a7dbd; }
+  </style>
+</head>
+<body>
+  <h1>Vigilantee — Seguimiento de precios</h1>
+  {% if not productos %}
+    <p class="sin-dato">Todavía no hay datos. Ejecuta primero: <code>python -m vigilantee.tracker</code></p>
+  {% else %}
+  <table>
+    <thead>
+      <tr>
+        <th>Tienda</th><th>Producto</th><th class="num">Último precio</th>
+        <th class="num">Variación</th><th class="num">Stock</th><th class="num">Última lectura</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in productos %}
+      <tr>
+        <td>{{ p.tienda }}</td>
+        <td><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.nombre }}</a></td>
+        <td class="num">{% if p.precio is not none %}{{ "%.2f"|format(p.precio) }} {{ p.moneda }}{% else %}—{% endif %}</td>
+        <td class="num">
+          {% if p.precio is not none and p.precio_anterior is not none %}
+            {% set dif = p.precio - p.precio_anterior %}
+            {% if dif < 0 %}<span class="baja">▼ {{ "%.2f"|format(-dif) }}</span>
+            {% elif dif > 0 %}<span class="sube">▲ {{ "%.2f"|format(dif) }}</span>
+            {% else %}={% endif %}
+          {% else %}<span class="sin-dato">sin historial</span>{% endif %}
+        </td>
+        <td class="num">{% if p.stock is none %}—{% elif p.stock %}Sí{% else %}No{% endif %}</td>
+        <td class="num">{{ p.fecha[:16].replace("T", " ") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <details open>
+    <summary>Evolución de precios</summary>
+    {% for p in productos %}
+      <p><strong>{{ p.nombre }}</strong> ({{ p.tienda }})</p>
+      <canvas id="grafico-{{ loop.index0 }}" height="90"></canvas>
+    {% endfor %}
+  </details>
+  {% endif %}
+
+  <script>
+    {% if productos %}
+    const productos = {{ productos|tojson }};
+    for (const [i, p] of productos.entries()) {
+      fetch(`/api/historial?url=${encodeURIComponent(p.url)}`)
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(datos => {
+          const puntos = datos.filter(d => d.precio != null);
+          if (puntos.length < 2) return;
+          new Chart(document.getElementById(`grafico-${i}`), {
+            type: "line",
+            data: {
+              labels: puntos.map(d => d.fecha.slice(0, 10)),
+              datasets: [{
+                label: p.tienda,
+                data: puntos.map(d => d.precio),
+                tension: 0.25,
+                pointRadius: 3,
+              }]
+            },
+            options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false } } }
+          });
+        })
+        .catch(() => {});
+    }
+    {% endif %}
+  </script>
+</body>
+</html>

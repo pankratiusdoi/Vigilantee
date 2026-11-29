@@ -1,0 +1,16 @@
+{
+  "productos": [
+    {
+      "tienda": "pccomponentes",
+      "url": "https://www.pccomponentes.com/placa-base-asus-tuf-gaming-b650-plus-wifi"
+    },
+    {
+      "tienda": "coolmod",
+      "url": "https://www.coolmod.com/asus-tuf-gaming-b650-plus-wifi-am5-atx/precio/"
+    },
+    {
+      "tienda": "pcbox",
+      "url": "https://www.pcbox.com/asus-tuf-gaming-b650-plus-wifi-placa-base-am5-atx"
+    }
+  ]
+}
